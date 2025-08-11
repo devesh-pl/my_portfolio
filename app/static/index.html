@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+</head>
+<body>
+    <h1>Welcome to My Portfolio</h1>
+    <div id="projects"></div>
+
+    <script>
+        fetch('/api/projects')
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('projects');
+                data.forEach(p => {
+                    const el = document.createElement('p');
+                    el.textContent = `${p.title} - ${p.description}`;
+                    container.appendChild(el);
+                });
+            });
+    </script>
+</body>
+</html>
